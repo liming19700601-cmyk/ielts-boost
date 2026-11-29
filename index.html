@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS 6.5/7.0 靶向冲刺工作台 · OSSD 高二专属版</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- 移动端顶部导航栏 -->
+  <header class="mobile-header">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <div class="brand-badge" style="width:32px; height:32px; font-size:13px;">7.0</div>
+      <strong style="font-size:15px;">雅思靶向提分台 (OSSD)</strong>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="toggleMobileMenu()">☰ 菜单</button>
+  </header>
+
+  <div class="app-shell">
+    <!-- 左侧固定导航栏 -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">7.0</div>
+        <div>
+          <div class="brand-title">雅思冲刺工作台</div>
+          <div class="brand-sub">英华 OSSD 高二 · 加本直录定制</div>
+        </div>
+      </div>
+
+      <div class="student-card">
+        <div class="student-card-header">
+          <span>🎯 当前 5.5 → 目标 6.5/7.0</span>
+        </div>
+        <div style="color:var(--text-secondary); font-size:11.5px;">英华实验学校 · OSSD G11 冲加本</div>
+        <div class="score-pills">
+          <div class="score-pill weak"><span>阅读</span><span>4.5→6.5</span></div>
+          <div class="score-pill"><span>听力</span><span>5.5→7.0</span></div>
+          <div class="score-pill"><span>写作</span><span>5.5→6.5</span></div>
+          <div class="score-pill"><span>口语</span><span>6.0→6.5</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-group-label">学习驾驶舱</div>
+        <ul class="nav-list">
+          <li>
+            <button class="nav-btn active" data-page="dashboard" onclick="navigateTo('dashboard')">
+              <span class="nav-btn-left">📊 今日任务与加本看板</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="nav-group-label">四科靶向攻坚（按提分优先级）</div>
+        <ul class="nav-list">
+          <li>
+            <button class="nav-btn" data-page="reading" onclick="navigateTo('reading')">
+              <span class="nav-btn-left">📖 阅读专项突破</span>
+              <span class="priority-tag tag-urgent">头号弱项</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" data-page="listening" onclick="navigateTo('listening')">
+              <span class="nav-btn-left">🎧 听力精准提分</span>
+              <span class="priority-tag tag-high">拉分王牌</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" data-page="writing" onclick="navigateTo('writing')">
+              <span class="nav-btn-left">✍️ 写作破 6 工坊</span>
+              <span class="priority-tag tag-mid">加本红线</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" data-page="speaking" onclick="navigateTo('speaking')">
+              <span class="nav-btn-left">🎙 口语保温自检</span>
+              <span class="priority-tag tag-keep">保持优势</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="nav-group-label">复盘与设置</div>
+        <ul class="nav-list">
+          <li>
+            <button class="nav-btn" data-page="wrongbook" onclick="navigateTo('wrongbook')">
+              <span class="nav-btn-left">📓 错题与同义词本</span>
+              <span id="wrongbook-badge" class="priority-tag tag-mid">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" data-page="settings" onclick="navigateTo('settings')">
+              <span class="nav-btn-left">⚙️ 存档同步与 AI 设置</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="streak-box">
+          <span>🔥 连续学习打卡</span>
+          <span id="streak-count" style="color:var(--primary);">1 天</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右侧主内容区 -->
+    <main id="main-content" class="main-area"></main>
+  </div>
+
+  <!-- 核心题库与主逻辑（纯静态相对路径，直接适配 GitHub Pages 任意目录） -->
+  <script src="js/data/readingData.js"></script>
+  <script src="js/data/listeningData.js"></script>
+  <script src="js/data/writingData.js"></script>
+  <script src="js/data/speakingVocabData.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
